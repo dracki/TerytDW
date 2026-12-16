@@ -1,0 +1,2761 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/15/2026 7:49:47 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-S2D6V79Q"
+  DTS:CreatorName="LAPTOP-S2D6V79Q\danie"
+  DTS:DTSID="{8AB3BD4B-49CF-45B1-8948-B07D0B3171B7}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{DAEEB8F9-AE84-4572-8A11-BECFFAE5594A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[TercCsv]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{DBE06E53-72DD-451B-8426-844494E87DD6}"
+      DTS:ObjectName="TercCsv">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::FilePath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2057"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="tests\data\TERC_2025-01-01.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="2"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WOJ"
+              DTS:DTSID="{0EE7CFD2-D869-4E52-BCF0-5C2FEA2BB596}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="2"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="POW"
+              DTS:DTSID="{687E3381-B71B-4404-9FC9-5C54C6302F70}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="2"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="GMI"
+              DTS:DTSID="{AF4F2CC2-F7D7-4F90-8F32-D282AB6F4AD8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RODZ"
+              DTS:DTSID="{AD8B33FF-9A18-461E-821E-1E40919089AB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NAZWA"
+              DTS:DTSID="{5615596C-868D-4A37-BD39-10EBDD315451}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NAZWA_DOD"
+              DTS:DTSID="{7776512C-0EDF-42CC-A869-87ADC969851F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="STAN_NA"
+              DTS:DTSID="{077B6B4F-8D56-4840-A655-21D4C8E963D1}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[TerytDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{082DB984-695A-40B1-9E71-306A134DBD61}"
+      DTS:ObjectName="TerytDW">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::DwConnectionString]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=TerytDW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Mandatory;Trust Server Certificate=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EA6BEF39-884A-43E9-B57D-5C90EB37CD62}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">tests\data\TERC_2025-01-01.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{81D168FB-583C-4A47-B2F1-5A4C0698725E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RequestId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7F27A8F4-2F30-4C2D-BA80-D88DB065B2A0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Requests">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Download"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{BB8F2CCE-18F2-4D81-B018-9C0EFB69DA3E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Download"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Download\OLE DB Command"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="OLE DB Command"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE etl.DownloadRequest
+   SET FilePath = ?, Status = ?, ErrorMessage = ?, DownloadedAt = SYSDATETIME()
+   WHERE RequestId = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Download\OLE DB Command.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[TerytDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[TerytDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].Columns[FilePath]"
+                      cachedDataType="wstr"
+                      cachedLength="260"
+                      cachedName="FilePath"
+                      externalMetadataColumnId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[FilePath]" />
+                    <inputColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].Columns[Status]"
+                      cachedCodepage="1250"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Status"
+                      externalMetadataColumnId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[Status]" />
+                    <inputColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].Columns[ErrorMessage]"
+                      cachedDataType="wstr"
+                      cachedLength="1000"
+                      cachedName="ErrorMessage"
+                      externalMetadataColumnId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[ErrorMessage]" />
+                    <inputColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].Columns[RequestId]"
+                      cachedDataType="i4"
+                      cachedName="RequestId"
+                      externalMetadataColumnId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].Columns[RequestId]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="wstr"
+                      length="260"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1250"
+                      dataType="str"
+                      length="20"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="wstr"
+                      length="1000"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="i4"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Download\OLE DB Command.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Download\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Download\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Download\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Download\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT RequestId, StateDate
+   FROM etl.DownloadRequest
+   WHERE CatalogName = 'TERC' AND Status IN ('Pending', 'Error')
+   ORDER BY StateDate;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Download\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[TerytDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[TerytDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].Columns[RequestId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RequestId]"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].Columns[RequestId]"
+                      name="RequestId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].Columns[StateDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StateDate]"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].Columns[StateDate]"
+                      name="StateDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RequestId]"
+                      dataType="i4"
+                      name="RequestId" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StateDate]"
+                      dataType="dbDate"
+                      name="StateDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RequestId]"
+                      dataType="i4"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RequestId]"
+                      name="RequestId" />
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StateDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StateDate]"
+                      name="StateDate" />
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Download\Script Component"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum.;Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;14"
+              description="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum."
+              name="Script Component"
+              version="14">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Stores the source code of the component"
+                  isArray="true"
+                  name="SourceCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="33">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[main.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[using System;
+
+// Script Component (Transformation): Input0 = zlecenia do pobrania, jeden plik na wiersz.
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    public override void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+        try
+        {
+            Row.FilePath = TerytClient.DownloadTerc(
+                Variables.TerytUrl, Variables.TerytUser, Variables.TerytPassword,
+                Row.StateDate, Variables.DownloadFolder);
+            Row.Status = "Downloaded";
+            Row.ErrorMessage_IsNull = true;
+        }
+        catch (Exception ex)
+        {
+            // Blad jednego zlecenia nie przerywa pozostalych. Trafia do etl.DownloadRequest.
+            Row.FilePath_IsNull = true;
+            Row.Status = "Error";
+            Row.ErrorMessage = ex.Message.Length > 1000 ? ex.Message.Substring(0, 1000) : ex.Message;
+        }
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_38acdcd3e25a4d918222a7941d7dbf24.csproj]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{807BAE93-72BE-40D2-BED1-D40B763353EF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SC_38acdcd3e25a4d918222a7941d7dbf24</RootNamespace>
+    <AssemblyName>SC_38acdcd3e25a4d918222a7941d7dbf24</AssemblyName>
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="TerytClient.cs" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.TxScript, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSRuntimeWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSPipelineWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.PipelineHost, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Compile Include="main.cs" />
+    <Compile Include="BufferWrapper.cs" />
+    <Compile Include="ComponentWrapper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" />
+        <Host Name="ScriptComponent" IconIndex="0" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_SC170</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.resx]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[BufferWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services buffer wrappers
+*  This module defines classes for accessing data flow buffers
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+
+public class Input0Buffer: ScriptBuffer
+
+{
+    public Input0Buffer(PipelineBuffer Buffer, int[] BufferColumnIndexes, OutputNameMap OutputMap)
+        : base(Buffer, BufferColumnIndexes, OutputMap)
+    {
+    }
+
+    public Int32 RequestId
+    {
+        get
+        {
+            return Buffer.GetInt32(BufferColumnIndexes[0]);
+        }
+    }
+    public bool RequestId_IsNull
+    {
+        get
+        {
+            return IsNull(0);
+        }
+    }
+
+    public DateTime StateDate
+    {
+        get
+        {
+            return Buffer.GetDate(BufferColumnIndexes[1]);
+        }
+    }
+    public bool StateDate_IsNull
+    {
+        get
+        {
+            return IsNull(1);
+        }
+    }
+
+    public String ErrorMessage
+    {
+        set
+        {
+            this[2] = value;
+        }
+    }
+    public bool ErrorMessage_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(2);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public String Status
+    {
+        set
+        {
+            this[3] = value;
+        }
+    }
+    public bool Status_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(3);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public String FilePath
+    {
+        set
+        {
+            this[4] = value;
+        }
+    }
+    public bool FilePath_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(4);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    new public bool NextRow()
+    {
+        return base.NextRow();
+    }
+
+    new public bool EndOfRowset()
+    {
+        return base.EndOfRowset();
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_38acdcd3e25a4d918222a7941d7dbf24.Properties.Settings.get_Default():SC_38acdcd3e25a4d918222a7941d7dbf24.Properties.Sett" +
+    "ings")]
+
+namespace SC_38acdcd3e25a4d918222a7941d7dbf24.Properties {
+    
+    
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
+        
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+        
+        public static Settings Default {
+            get {
+                return defaultInstance;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[TerytClient.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[using System;
+using System.Globalization;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Net;
+using System.Security;
+using System.Text;
+using System.Xml;
+
+// Klient SOAP uslugi TERYT ws1 (GUS). Bez zaleznosci od SSIS, zeby dalo sie go testowac poza pakietem.
+public static class TerytClient
+{
+    private const string Action = "http://tempuri.org/ITerytWs1/PobierzKatalogTERC";
+
+    /// <summary>Pobiera katalog TERC na podany dzien i zwraca sciezke zapisanego pliku CSV.</summary>
+    public static string DownloadTerc(string url, string user, string password, DateTime stateDate, string folder)
+    {
+        string date = stateDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        byte[] zip = Convert.FromBase64String(Send(url, user, password, date));
+
+        Directory.CreateDirectory(folder);
+        string path = Path.Combine(folder, "TERC_" + date + ".csv");
+        string temp = path + ".tmp";
+        try
+        {
+            using (var archive = new ZipArchive(new MemoryStream(zip), ZipArchiveMode.Read))
+            {
+                var csv = archive.Entries.SingleOrDefault(e => e.FullName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase));
+                if (csv == null) throw new InvalidDataException("Archiwum z TERYT nie zawiera pliku CSV.");
+                using (var source = csv.Open())
+                using (var target = File.Create(temp))
+                    source.CopyTo(target);
+            }
+            File.Delete(path);
+            File.Move(temp, path);
+        }
+        finally
+        {
+            File.Delete(temp);
+        }
+        return path;
+    }
+
+    private static string Send(string url, string user, string password, string date)
+    {
+        ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+        var request = (HttpWebRequest)WebRequest.Create(url);
+        request.Method = "POST";
+        request.ContentType = "text/xml; charset=utf-8";
+        request.Headers["SOAPAction"] = "\"" + Action + "\"";
+        request.Timeout = request.ReadWriteTimeout = 120000;
+
+        byte[] body = Encoding.UTF8.GetBytes(BuildEnvelope(url, user, password, date));
+        try
+        {
+            using (var stream = request.GetRequestStream())
+                stream.Write(body, 0, body.Length);
+
+            var xml = new XmlDocument { XmlResolver = null };
+            using (var response = request.GetResponse())
+            using (var stream = response.GetResponseStream())
+                xml.Load(stream);
+
+            XmlNode file = xml.SelectSingleNode("//*[local-name()='plik_zawartosc']");
+            if (file == null || file.InnerText.Length == 0)
+                throw new InvalidDataException("Odpowiedz TERYT nie zawiera pola plik_zawartosc dla daty " + date + ".");
+            return file.InnerText;
+        }
+        catch (WebException ex)
+        {
+            string detail = "";
+            if (ex.Response != null)
+                using (var reader = new StreamReader(ex.Response.GetResponseStream(), Encoding.UTF8))
+                    detail = " " + reader.ReadToEnd();
+            // Serwer moze odeslac fragment zadania, a ten tekst trafia do bazy i logow.
+            if (!string.IsNullOrEmpty(password))
+                detail = detail.Replace(SecurityElement.Escape(password), "***").Replace(password, "***");
+            throw new InvalidOperationException("TERYT: " + ex.Message + detail);
+        }
+    }
+
+    private static string BuildEnvelope(string url, string user, string password, string date)
+    {
+        DateTime now = DateTime.UtcNow;
+        const string format = "yyyy-MM-ddTHH:mm:ss.fffZ";
+        return
+            "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:a=\"http://www.w3.org/2005/08/addressing\"" +
+            " xmlns:u=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\"><s:Header>" +
+            "<a:Action s:mustUnderstand=\"1\">" + Action + "</a:Action>" +
+            "<a:MessageID>urn:uuid:" + Guid.NewGuid() + "</a:MessageID>" +
+            "<a:ReplyTo><a:Address>http://www.w3.org/2005/08/addressing/anonymous</a:Address></a:ReplyTo>" +
+            "<a:To s:mustUnderstand=\"1\">" + SecurityElement.Escape(url) + "</a:To>" +
+            "<o:Security s:mustUnderstand=\"1\" xmlns:o=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\">" +
+            "<u:Timestamp u:Id=\"_0\"><u:Created>" + now.ToString(format, CultureInfo.InvariantCulture) + "</u:Created>" +
+            "<u:Expires>" + now.AddMinutes(5).ToString(format, CultureInfo.InvariantCulture) + "</u:Expires></u:Timestamp>" +
+            "<o:UsernameToken u:Id=\"_1\"><o:Username>" + SecurityElement.Escape(user) + "</o:Username>" +
+            "<o:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText\">" +
+            SecurityElement.Escape(password) + "</o:Password></o:UsernameToken></o:Security></s:Header>" +
+            "<s:Body><PobierzKatalogTERC xmlns=\"http://tempuri.org/\"><DataStanu>" + date + "T00:00:00</DataStanu></PobierzKatalogTERC></s:Body></s:Envelope>";
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[ComponentWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services component wrapper
+*  This module defines the base class for your component
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+
+public class UserComponent: ScriptComponent
+{
+    public Connections Connections;
+    public Variables Variables;
+    public UserComponent()
+    {
+        Connections = new Connections(this);
+        Variables = new Variables(this);
+    }
+
+    public override void ProcessInput(int InputID, string InputName, PipelineBuffer Buffer, OutputNameMap OutputMap)
+    {
+
+        if (InputName.Equals(@"Input 0", StringComparison.Ordinal))
+        {
+            Input0_ProcessInput(new Input0Buffer(Buffer, GetColumnIndexes(InputID), OutputMap));
+        }
+
+    }
+
+    public virtual void Input0_ProcessInput(Input0Buffer Buffer)
+    {
+        while (Buffer.NextRow())
+        {
+            Input0_ProcessInputRow(Buffer);
+        }
+    }
+
+    public virtual void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+    }
+
+}
+
+public class Connections
+{
+    ScriptComponent ParentComponent;
+
+    public Connections(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+}
+
+public class Variables
+{
+    ScriptComponent ParentComponent;
+
+    public Variables(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+    public String DownloadFolder
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["DownloadFolder"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String DwConnectionString
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["DwConnectionString"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String TerytPassword
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["TerytPassword"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String TerytUrl
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["TerytUrl"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String TerytUser
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["TerytUser"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Project]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF16LE]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="4.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:CodeName>SC_38acdcd3e25a4d918222a7941d7dbf24</msb:CodeName>
+    <msb:Language>msBuild</msb:Language>
+    <msb:DisplayName>SC_38acdcd3e25a4d918222a7941d7dbf24</msb:DisplayName>
+    <msb:ProjectId>{E7E725BB-B4EA-40C5-AF2C-F29579006A0D}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="SC_38acdcd3e25a4d918222a7941d7dbf24.csproj" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="TerytClient.cs" />
+    <msb:File Include="main.cs" />
+    <msb:File Include="BufferWrapper.cs" />
+    <msb:File Include="ComponentWrapper.cs" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\AssemblyInfo.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("SC_38acdcd3e25a4d918222a7941d7dbf24")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("SC_38acdcd3e25a4d918222a7941d7dbf24")]
+[assembly: AssemblyCopyright("Copyright @  2026")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.0.0")]
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.settings]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_38acdcd3e25a4d918222a7941d7dbf24.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_38acdcd3e25a4d918222a7941d7dbf24.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_38acdcd3e25a4d918222a7941d7dbf24.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace SC_38acdcd3e25a4d918222a7941d7dbf24.Properties {
+    
+    
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources {
+        
+        private static global::System.Resources.ResourceManager resourceMan;
+        
+        private static global::System.Globalization.CultureInfo resourceCulture;
+        
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources() {
+        }
+        
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if ((resourceMan == null)) {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SC_38acdcd3e25a4d918222a7941d7dbf24.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture {
+            get {
+                return resourceCulture;
+            }
+            set {
+                resourceCulture = value;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Stores the binary representation of the component"
+                  isArray="true"
+                  name="BinaryCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="2">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_38acdcd3e25a4d918222a7941d7dbf24.dll]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDAHuQImsAAAAAAAAAAOAAIiALATAAADAAAAAIAAAAAAAAdk8A
+AAAgAAAAYAAAAAAAEAAgAAAAAgAABAAAAAAAAAAGAAAAAAAAAACgAAAAAgAAAAAAAAMAYIUAABAA
+ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAACRPAABPAAAAAGAAAEgEAAAAAAAAAAAAAAAAAAAA
+AAAAAIAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAIAAACAAAAAAAAAAAAAAACCAAAEgAAAAAAAAAAAAAAC50ZXh0AAAAfC8AAAAgAAAAMAAAAAIA
+AAAAAAAAAAAAAAAAACAAAGAucnNyYwAAAEgEAAAAYAAAAAYAAAAyAAAAAAAAAAAAAAAAAABAAABA
+LnJlbG9jAAAMAAAAAIAAAAACAAAAOAAAAAAAAAAAAAAAAAAAQAAAQgAAAAAAAAAAAAAAAAAAAABY
+TwAAAAAAAEgAAAACAAUAbCcAAAAnAAABAAAAAAAAAGxOAAC4AAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAABswBADqAAAAAQAAEQ8DcgEAAHAoEAAACigRAAAKCgIDBAYo
+AgAABigSAAAKCw4EKBMAAAomDgRyFwAAcAZyIwAAcCgUAAAKKBUAAAoMCHItAABwKBYAAAoNB3MX
+AAAKFnMYAAAKEwQRBG8ZAAAKfgoAAAQlLRcmfgkAAAT+BicAAAZzGgAACiWACgAABCgBAAArJS0L
+cjcAAHBzHAAACnpvHQAAChMFCSgeAAAKEwYRBREGbx8AAAreJBEGLAcRBm8gAAAK3BEFLAcRBW8g
+AAAK3BEELAcRBG8gAAAK3AgoIQAACgkIKCIAAAreBwkoIQAACtwIKgAAATQAAAIAowALrgAMAAAA
+AAIAmwAfugAMAAAAAAIAWwBrxgAMAAAAAAIATQCU4QAHAAAAABswBQCkAQAAAgAAESgjAAAKIAAM
+AABgKCQAAAoCKCUAAAp0EgAAAQoGcocAAHBvJgAACgZykQAAcG8nAAAKBm8oAAAKcsEAAHBy1wAA
+cG8pAAAKBgYgwNQBACUMbyoAAAoIbysAAAooLAAACgIDBAUoAwAABm8tAAAKCwZvLgAAChMFEQUH
+FgeOaW8vAAAK3gwRBSwHEQVvIAAACtxzMAAACiUUbzEAAAoNBm8yAAAKEwYRBm8zAAAKEwcJEQdv
+NAAACt4MEQcsBxEHbyAAAArc3gwRBiwHEQZvIAAACtwJcjsBAHBvNQAAChMEEQQsDhEEbzYAAApv
+NwAACi0WcoEBAHAFcvUBAHAoFAAACnMcAAAKehEEbzYAAAoTCN2LAAAAEwly+QEAcBMKEQlvOAAA
+Ciw5EQlvOAAACm8zAAAKKCwAAApzOQAAChMLcvsBAHARC286AAAKKBYAAAoTCt4MEQssBxELbyAA
+AArcBCg7AAAKLR8RCgQoPAAACnL/AQBwbz0AAAoEcv8BAHBvPQAAChMKcgcCAHARCW8+AAAKEQoo
+FAAACnM/AAAKehEIKgFAAAACAHcADoUADAAAAAACAK8ACrkADAAAAAACAKYAIccADAAAAAACAEAB
+FVUBDAAAAAAAAG8ApxYBixYAAAETMAYAxwAAAAMAABEoQAAACgofD40sAAABJRZyFwIAcKIlFyhB
+AAAKCxIB/hYYAAABb0IAAAqiJRhypAQAcKIlGQIoPAAACqIlGnKxBQBwoiUbEgByAAcAcCgQAAAK
+KBEAAAqiJRxyMgcAcKIlHRIAIwAAAAAAABRAKEMAAAoMEgJyAAcAcCgQAAAKKBEAAAqiJR5yYgcA
+cKIlHwkDKDwAAAqiJR8KcucHAHCiJR8LBCg8AAAKoiUfDHLqCABwoiUfDQWiJR8OcuEJAHCiKEQA
+AAoqABswBgCYAAAABAAAEQMCewMAAARvHAAABgJ7AwAABG8dAAAGAnsDAAAEbxsAAAYDbwkAAAYC
+ewMAAARvGQAABigBAAAGbw8AAAYDcmQKAHBvDQAABgMXbwwAAAbeRgoDF28QAAAGA3J6CgBwbw0A
+AAYDBm8+AAAKbzcAAAog6AMAADAIBm8+AAAKKxEGbz4AAAoWIOgDAABvRQAACm8LAAAG3gAqARAA
+AAAAAABRUQBGHQAAAR4CKBMAAAYqKgIDBAUoRgAACipSAntHAAAKAntIAAAKFpRvSQAACioiAhYo
+SgAACipSAntHAAAKAntIAAAKF5RvSwAACioiAhcoSgAACiomAhgDKEwAAAoqWgMsCAIYKE0AAAoq
+coYKAHBzPwAACnomAhkDKEwAAAoqWgMsCAIZKE0AAAoqcoYKAHBzPwAACnomAhoDKEwAAAoqWgMs
+CAIaKE0AAAoqcoYKAHBzPwAACnoeAihOAAAKKh4CKE8AAAoqfgIoUAAACgICcxcAAAZ9AgAABAIC
+cxgAAAZ9AwAABCqSBHIjCwBwGm9RAAAKLBUCBQIDKFIAAAoOBHMGAAAGbxUAAAYqSisHAgNvFgAA
+BgNvEQAABi3xKgYqOgIoUwAACgIDfQQAAAQqOgIoUwAACgIDfQUAAAQqlgJ7BQAABG9UAAAKcjML
+AHBvVQAACihWAAAKb1cAAAp0LAAAASqWAnsFAAAEb1QAAApyUQsAcG9VAAAKKFYAAApvVwAACnQs
+AAABKpYCewUAAARvVAAACnJ3CwBwb1UAAAooVgAACm9XAAAKdCwAAAEqlgJ7BQAABG9UAAAKcpML
+AHBvVQAACihWAAAKb1cAAAp0LAAAASqWAnsFAAAEb1QAAApypQsAcG9VAAAKKFYAAApvVwAACnQs
+AAABKh4CKFMAAAoqrn4GAAAELR5yuQsAcNAIAAACKFgAAApvWQAACnNaAAAKgAYAAAR+BgAABCoa
+fgcAAAQqHgKABwAABCoafggAAAQqHgIoWwAACioucyMAAAaACAAABCoucyYAAAaACQAABCpKA29c
+AAAKciMAAHAbb10AAAoqAAAAQlNKQgEAAQAAAAAADAAAAHY0LjAuMzAzMTkAAAAABQBsAAAAKAoA
+ACN+AACUCgAAmAwAACNTdHJpbmdzAAAAACwXAAAsDAAAI1VTAFgjAAAQAAAAI0dVSUQAAABoIwAA
+mAMAACNCbG9iAAAAAAAAAAIAAAFXHaIJCQsAAAD6ATMAFgAAAQAAAEcAAAAKAAAACgAAACcAAAAh
+AAAAXQAAAAEAAAARAAAABAAAAAQAAAASAAAAEwAAAAEAAAABAAAACAAAAAEAAAABAAAAAQAAAAAA
+3wUBAAAAAAAGAGMEYQkGAPcEYQkGAK8DTgkPANUJAAAGANwDdAcGAEYEdAcGACcEdAcGAN4EdAcG
+AIMEdAcGAJwEdAcGAPMDdAcGAA4ENAUGAKgKCgcGAC8CCgcKABsFLQcGAPEGzQAGAL0GzQAOAF0L
+rwoSAP4KdwYSALMBdwYOAAkDrwoOAMMHrwoGAGMIzQAGAEEBCgcGAHcDYQkGAIQACgcKAGcMLQcW
+ALcEQAIGAOAHCgcWAMEIQAIaALIIQAIWABwIQAIWACgLQAIGAJIDTgkGANIIgQkGAAIIWAcOAFUD
+yQUOAMMDyQUOAOQCQwcGAHsICgcGAFULCgcGAF0MzQAGAA4IzQAGAHgFCgcGAJEFzQAGAOsGzQAK
+AJMBLQcGAGYAqgUeANgBVwgGAFgA5AAOAK4HzQAGABMCzQAGAOMBCgcOAOIIrwoOAHYCrwoOAGEL
+rwoOAJoHrwoOAIYHHwEGACsFwgsSADUJdwYGAHAIzQAGAO4KdwwGANAHCgcGAOoHCgciABEA9ggi
+AAEA9giHAPALAAAiACIA9ggGAJYCCgcGAO8BCgcGAE4MdAcAAAAAvAAAAAAAAQABAIEBEADiCgAA
+NQABAAEAAQAQACIHAAAUAAIABAABABAApQgAAHkAAgAGAAEAEAAKCwAAhQACABMAAQAQAH4KAAA1
+AAQAFwABABAAKwoAADUABQAYAAAAEACICfAJNQAGAB4AAAEQAG4K8AmdAAgAIgADIRAA4AAAADUA
+CQAlAFGAbQc0AgYAfgo3AgYAKwo7AgEAGAs/AgEAGAs/AhEAEQdEAhEAvwJJAhEAgwFOAjYAuABS
+AhYAOgBWAlAgAAAAAJYA/wBfAgEAfCEAAAAAkQBQAWkCBgBsIwAAAACRAGgCaQIKAEAkAAAAAMYA
+KwxxAg4A9CQAAAAAhhhBCQYADwD8JAAAAACGGEEJVwEPAAclAAAAAIYIDAEQARIAHCUAAAAAhggH
+BoABEgAlJQAAAACGCCkDdwISADolAAAAAIYINAaAARIAQyUAAAAAhgjHARAAEgBNJQAAAACGCBwG
+fAITAGQlAAAAAIYIlgoQABQAbiUAAAAAhghdBnwCFQCFJQAAAACGCIkFEAAWAI8lAAAAAIYISQZ8
+AhcApiUAAAAAhgBCDIABGACuJQAAAACGALoKgAEYALYlAAAAAIYYQQkGABgA1iUAAAAAxgC1C4EC
+GAD7JQAAAADGAa4LcQIcAA4mAAAAAMYBKwxxAh0AECYAAAAAhhhBCYwCHgAfJgAAAACGGEEJjAIf
+AC4mAAAAAIYIiwgMASAAVCYAAAAAhghfBQwBIAB6JgAAAACGCGABDAEgAKAmAAAAAIYIrAYMASAA
+xiYAAAAAhggeCQwBIADsJgAAAACDGEEJBgAgAPQmAAAAAJMIzgiTAiAAICcAAAAAkwinAioAIAAn
+JwAAAACTCLMCmQIgAC8nAAAAAJYIxgqgAiEANicAAAAAhhhBCQYAIQA+JwAAAACRGEcJpQIhAEon
+AAAAAJEYRwmlAiEA7CYAAAAAhhhBCQYAIQBWJwAAAACDAEMAqQIhAAAAAQC5BgAAAgAsCQAAAwBy
+AQAABAA3AwAABQCeCAAAAQC5BgAAAgAsCQAAAwByAQAABABJAwAAAQC5BgAAAgAsCQAAAwByAQAA
+BABJAwAAAQBGDAAAAQDHCAAAAgBJCgAAAwAqCAAAAQAVBQAAAQAVBQAAAQAVBQAAAQAVBQAAAQAV
+BQAAAQAVBQAAAQDFAAAAAgAlAgAAAwDHCAAABAAqCAAAAQDHCAAAAQBGDAAAAQAuCwAAAQAuCwAA
+AQAVBQAAAQApBQkAQQkBABEAQQkGABkAQQkKACkAQQkQADEAQQkQADkAQQkQAEEAQQkQAEkAQQkQ
+AFEAQQkQAFkAQQkQAGEAQQkQAMkAQQkGAOEAQQkGABEBQQkGADEBQQkVACEBzwIqAHEAdgUwAEkB
+TgU4AFEBVww+AGEBoQpFAGkBOAJMAGEBoQpMAHEBQQlSAHkAQQlYAHkA5AlhAAwAQQlzAIkB0gp5
+AJkBQQkQANkAHQeSAKEBTgOXAIEA+wedAKkBIQMGAKEBagOjAKEBJgWoALEBggbGALEBlwbMAMEB
+TgPTAMEBVQEQAMEBiwIQAMEBigraANEBAQfgAJEAmQsBAMEBjQsBANkBrwDmANkBQArsAMEB2gaS
+AIEAcQPyAJkAQQkGAJkAMQn6AMEBFQMBAakAyAaSAJkAGgGdAKEAogEGAaEAzgsMAWEBlgUQAbEA
+/AIBAbkAQQkUAekBRgEMAWEBhwwdAfEBYQIiAWEBewEnAekAuwEMAfkBQQkQAHEAIAw2AcEAPgE7
+AWkAdgUMAXEANQpAAWEBoQpGAWEBfwVRAfEAQQlXAfEAxwhiAfEASQpmAfkAewBqAfEAaAZvAfkA
+QQN0AfEAAQd6AfEAbwYBAPEAQgyAAfEAugqAAQkBQQkGAGEBdwqEAQkBXQqMAWkAQQkGAAkBHwqS
+AQkC+AaYAQkBCwyfAREC3AulASkCAQKsASkCSgy1ARkBQQm7ATkBQQkGANkAGAIMAWEBoQWEAQ4A
+BADVAS4ACwDRAi4AEwDaAi4AGwD5Ai4AIwACAy4AKwArAy4AMwArAy4AOwArAy4AQwACAy4ASwAx
+Ay4AUwArAy4AWwBIA2MAawCSAwEBYwCSAwMBcwCSA0MBYwCSAwkCewD5AikCewD5AhwArgAtAUwB
+BAABAAcACwAIABAACQASAAAAEAGvAgAACwazAgAALQO3AgAAOAazAgAAywG8AgAAIAazAgAAmgq8
+AgAAYQazAgAAjQW8AgAATQazAgAAjwi8AgAAYwW8AgAAZAG8AgAAsAa8AgAAIgm8AgAA0gjAAgAA
+3ALGAgAA2grMAgIABwADAAIACAAFAAIACQAHAAIACgAJAAEACwALAAEADAANAAEADQAPAAEADgAR
+AAEADwATAAEAEAAVAAIAGQAXAAIAGgAZAAIAGwAbAAIAHAAdAAIAHQAfAAIAHwAhAAIAIAAjAAEA
+IQAjAAIAIgAlAGsABIAAAAEAAAAAAAAAAAAAAAAAiwAAAAQAAAAAAAAAAAAAAMMB1wAAAAAABAAA
+AAAAAAAAAAAAwwEtBwAAAAAEAAAAAAAAAAAAAADDAQoHAAAAAAQAAAAAAAAAAAAAAMMBdwYAAAAA
+EQAAAAAAAAAAAAAAzAE4CwAAAAARAAAAAAAAAAAAAADMAWwLAAAAAAQAAAAAAAAAAAAAAMMBmwIA
+AAAAEQAAAAAAAAAAAAAAzAE0CAAAAAAAAAAAAQAAAJIJAAAKAAIANwCNAAAAAAAASURUU1Zhcmlh
+YmxlMTAwAElEVFNWYXJpYWJsZXMxMDAASURUU0V2YWx1YXRvckNvbnRleHQxMDAAPD45X18xXzAA
+PERvd25sb2FkVGVyYz5iX18xXzAASUVudW1lcmFibGVgMQBSZWFkT25seUNvbGxlY3Rpb25gMQBH
+ZXRJbnQzMgBGdW5jYDIAU0NfMzhhY2RjZDNlMjVhNGQ5MTgyMjJhNzk0MWQ3ZGJmMjQAZ2V0X1VU
+RjgAPD45ADxNb2R1bGU+AElucHV0SUQAU3lzdGVtLklPAG1zY29ybGliADw+YwBTeXN0ZW0uQ29s
+bGVjdGlvbnMuR2VuZXJpYwBEb3dubG9hZFRlcmMAZ2V0X1JlcXVlc3RJZABMb2FkAFN5c3RlbS5D
+b2xsZWN0aW9ucy5TcGVjaWFsaXplZABOZXdHdWlkAFJlYWRUb0VuZABTZW5kAHNldF9NZXRob2QA
+Z2V0X1Rlcnl0UGFzc3dvcmQAcGFzc3dvcmQAUmVwbGFjZQBkZWZhdWx0SW5zdGFuY2UAWmlwQXJj
+aGl2ZU1vZGUAU2VsZWN0U2luZ2xlTm9kZQBYbWxOb2RlAGdldF9NZXNzYWdlAHNldF9FcnJvck1l
+c3NhZ2UARW51bWVyYWJsZQBJRGlzcG9zYWJsZQBSdW50aW1lVHlwZUhhbmRsZQBHZXRUeXBlRnJv
+bUhhbmRsZQBGaWxlAGdldF9GdWxsTmFtZQBJbnB1dE5hbWUARGF0ZVRpbWUAQ29tYmluZQBNaWNy
+b3NvZnQuU3FsU2VydmVyLkR0cy5QaXBlbGluZQBFc2NhcGUAQnVpbGRFbnZlbG9wZQBTZWN1cml0
+eVByb3RvY29sVHlwZQBzZXRfQ29udGVudFR5cGUAU3lzdGVtLkNvcmUAZ2V0X0N1bHR1cmUAc2V0
+X0N1bHR1cmUAcmVzb3VyY2VDdWx0dXJlAGdldF9JbnZhcmlhbnRDdWx0dXJlAEFwcGxpY2F0aW9u
+U2V0dGluZ3NCYXNlAGdldF9SZXNwb25zZQBXZWJSZXNwb25zZQBHZXRSZXNwb25zZQBEaXNwb3Nl
+AGdldF9TdGF0ZURhdGUAc3RhdGVEYXRlAEdldERhdGUAZGF0ZQBDcmVhdGUARWRpdG9yQnJvd3Nh
+YmxlU3RhdGUARGVsZXRlAFdyaXRlAENvbXBpbGVyR2VuZXJhdGVkQXR0cmlidXRlAERlYnVnZ2Vy
+Tm9uVXNlckNvZGVBdHRyaWJ1dGUARGVidWdnYWJsZUF0dHJpYnV0ZQBFZGl0b3JCcm93c2FibGVB
+dHRyaWJ1dGUAQXNzZW1ibHlUaXRsZUF0dHJpYnV0ZQBBc3NlbWJseVRyYWRlbWFya0F0dHJpYnV0
+ZQBUYXJnZXRGcmFtZXdvcmtBdHRyaWJ1dGUAQXNzZW1ibHlDb25maWd1cmF0aW9uQXR0cmlidXRl
+AEFzc2VtYmx5RGVzY3JpcHRpb25BdHRyaWJ1dGUAQ29tcGlsYXRpb25SZWxheGF0aW9uc0F0dHJp
+YnV0ZQBBc3NlbWJseVByb2R1Y3RBdHRyaWJ1dGUAQXNzZW1ibHlDb3B5cmlnaHRBdHRyaWJ1dGUA
+U1NJU1NjcmlwdENvbXBvbmVudEVudHJ5UG9pbnRBdHRyaWJ1dGUAQXNzZW1ibHlDb21wYW55QXR0
+cmlidXRlAFJ1bnRpbWVDb21wYXRpYmlsaXR5QXR0cmlidXRlAHZhbHVlAFppcEFyY2hpdmUATW92
+ZQBFbmNvZGluZwBTeXN0ZW0uUnVudGltZS5WZXJzaW9uaW5nAEZyb21CYXNlNjRTdHJpbmcAZ2V0
+X0R3Q29ubmVjdGlvblN0cmluZwBUb1N0cmluZwBTdWJzdHJpbmcAc2V0X0ZpbGVQYXRoAGdldF9M
+ZW5ndGgARW5kc1dpdGgAU3lzdGVtLkNvbGxlY3Rpb25zLk9iamVjdE1vZGVsAFN5c3RlbS5Db21w
+b25lbnRNb2RlbABTQ18zOGFjZGNkM2UyNWE0ZDkxODIyMmE3OTQxZDdkYmYyNC5kbGwAZ2V0X1Jl
+cXVlc3RJZF9Jc051bGwAc2V0X0Vycm9yTWVzc2FnZV9Jc051bGwAZ2V0X1N0YXRlRGF0ZV9Jc051
+bGwAc2V0X0ZpbGVQYXRoX0lzTnVsbABzZXRfU3RhdHVzX0lzTnVsbABTZXROdWxsAFN5c3RlbS5Y
+bWwAZ2V0X1NlY3VyaXR5UHJvdG9jb2wAc2V0X1NlY3VyaXR5UHJvdG9jb2wAZ2V0X1Rlcnl0VXJs
+AHVybABGaWxlU3RyZWFtAEdldFJlc3BvbnNlU3RyZWFtAEdldFJlcXVlc3RTdHJlYW0ATWVtb3J5
+U3RyZWFtAGdldF9JdGVtAHNldF9JdGVtAFN5c3RlbQByZXNvdXJjZU1hbgBPcGVuAFNjcmlwdE1h
+aW4AU3lzdGVtLklPLkNvbXByZXNzaW9uAFN5c3RlbS5Db25maWd1cmF0aW9uAFN5c3RlbS5HbG9i
+YWxpemF0aW9uAEFjdGlvbgBTeXN0ZW0uUmVmbGVjdGlvbgBOYW1lVmFsdWVDb2xsZWN0aW9uAFdl
+YkhlYWRlckNvbGxlY3Rpb24ASW52YWxpZERhdGFFeGNlcHRpb24AV2ViRXhjZXB0aW9uAEludmFs
+aWRPcGVyYXRpb25FeGNlcHRpb24AU3RyaW5nQ29tcGFyaXNvbgBDb3B5VG8AQ3VsdHVyZUluZm8A
+RGlyZWN0b3J5SW5mbwBPdXRwdXROYW1lTWFwAE91dHB1dE1hcABNaWNyb3NvZnQuU3FsU2VydmVy
+LkRUU1J1bnRpbWVXcmFwAFN5c3RlbS5MaW5xAFN0cmVhbVJlYWRlcgBUZXh0UmVhZGVyAElGb3Jt
+YXRQcm92aWRlcgBnZXRfRG93bmxvYWRGb2xkZXIAZm9sZGVyAElucHV0MEJ1ZmZlcgBQaXBlbGlu
+ZUJ1ZmZlcgBTY3JpcHRCdWZmZXIAZ2V0X1Jlc291cmNlTWFuYWdlcgBTZXJ2aWNlUG9pbnRNYW5h
+Z2VyAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlJ1bnRpbWUuV3JhcHBlcgBnZXRfVGVyeXRVc2Vy
+AHVzZXIAc2V0X1htbFJlc29sdmVyAC5jdG9yAC5jY3RvcgBTeXN0ZW0uRGlhZ25vc3RpY3MAU3lz
+dGVtLlJ1bnRpbWUuQ29tcGlsZXJTZXJ2aWNlcwBTeXN0ZW0uUmVzb3VyY2VzAFNDXzM4YWNkY2Qz
+ZTI1YTRkOTE4MjIyYTc5NDFkN2RiZjI0LlByb3BlcnRpZXMuUmVzb3VyY2VzLnJlc291cmNlcwBE
+ZWJ1Z2dpbmdNb2RlcwBnZXRfRW50cmllcwBTQ18zOGFjZGNkM2UyNWE0ZDkxODIyMmE3OTQxZDdk
+YmYyNC5Qcm9wZXJ0aWVzAGdldF9SZWFkT25seVZhcmlhYmxlcwBBZGRNaW51dGVzAEdldEJ5dGVz
+AEJ1ZmZlckNvbHVtbkluZGV4ZXMAR2V0Q29sdW1uSW5kZXhlcwBTZXR0aW5ncwBFcXVhbHMAQ29u
+bmVjdGlvbnMAZ2V0X0hlYWRlcnMAc2V0X1N0YXR1cwBDb25jYXQAT2JqZWN0AFN5c3RlbS5OZXQA
+RW5kT2ZSb3dzZXQAZ2V0X0RlZmF1bHQAU2luZ2xlT3JEZWZhdWx0AFRlcnl0Q2xpZW50AFNlY3Vy
+aXR5RWxlbWVudABYbWxEb2N1bWVudABVc2VyQ29tcG9uZW50AFBhcmVudENvbXBvbmVudABTY3Jp
+cHRDb21wb25lbnQATWljcm9zb2Z0LlNxbFNlcnZlci5UeFNjcmlwdABDb252ZXJ0AEh0dHBXZWJS
+ZXF1ZXN0AE1pY3Jvc29mdC5TcWxTZXJ2ZXIuUGlwZWxpbmVIb3N0AHNldF9UaW1lb3V0AHNldF9S
+ZWFkV3JpdGVUaW1lb3V0AElucHV0MF9Qcm9jZXNzSW5wdXQAU3lzdGVtLlRleHQAZ2V0X0lubmVy
+VGV4dABHZXRWYWx1ZVdpdGhDb250ZXh0AFNjcmlwdENvbXBvbmVudEV2YWxDb250ZXh0AGdldF9F
+dmFsdWF0b3JDb250ZXh0AGdldF9VdGNOb3cASW5wdXQwX1Byb2Nlc3NJbnB1dFJvdwBOZXh0Um93
+AGdldF9Bc3NlbWJseQBDcmVhdGVEaXJlY3RvcnkAWmlwQXJjaGl2ZUVudHJ5AFN5c3RlbS5TZWN1
+cml0eQBJc051bGxPckVtcHR5AAAAAAAVeQB5AHkAeQAtAE0ATQAtAGQAZAABC1QARQBSAEMAXwAA
+CS4AYwBzAHYAAAkuAHQAbQBwAABPQQByAGMAaABpAHcAdQBtACAAegAgAFQARQBSAFkAVAAgAG4A
+aQBlACAAegBhAHcAaQBlAHIAYQAgAHAAbABpAGsAdQAgAEMAUwBWAC4AAAlQAE8AUwBUAAAvdABl
+AHgAdAAvAHgAbQBsADsAIABjAGgAYQByAHMAZQB0AD0AdQB0AGYALQA4AAEVUwBPAEEAUABBAGMA
+dABpAG8AbgAAYyIAaAB0AHQAcAA6AC8ALwB0AGUAbQBwAHUAcgBpAC4AbwByAGcALwBJAFQAZQBy
+AHkAdABXAHMAMQAvAFAAbwBiAGkAZQByAHoASwBhAHQAYQBsAG8AZwBUAEUAUgBDACIAAEUvAC8A
+KgBbAGwAbwBjAGEAbAAtAG4AYQBtAGUAKAApAD0AJwBwAGwAaQBrAF8AegBhAHcAYQByAHQAbwBz
+AGMAJwBdAAFzTwBkAHAAbwB3AGkAZQBkAHoAIABUAEUAUgBZAFQAIABuAGkAZQAgAHoAYQB3AGkA
+ZQByAGEAIABwAG8AbABhACAAcABsAGkAawBfAHoAYQB3AGEAcgB0AG8AcwBjACAAZABsAGEAIABk
+AGEAdAB5ACAAAAMuAAABAAMgAAAHKgAqACoAAA9UAEUAUgBZAFQAOgAgAACCizwAcwA6AEUAbgB2
+AGUAbABvAHAAZQAgAHgAbQBsAG4AcwA6AHMAPQAiAGgAdAB0AHAAOgAvAC8AcwBjAGgAZQBtAGEA
+cwAuAHgAbQBsAHMAbwBhAHAALgBvAHIAZwAvAHMAbwBhAHAALwBlAG4AdgBlAGwAbwBwAGUALwAi
+ACAAeABtAGwAbgBzADoAYQA9ACIAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAHcAMwAuAG8AcgBnAC8A
+MgAwADAANQAvADAAOAAvAGEAZABkAHIAZQBzAHMAaQBuAGcAIgAgAHgAbQBsAG4AcwA6AHUAPQAi
+AGgAdAB0AHAAOgAvAC8AZABvAGMAcwAuAG8AYQBzAGkAcwAtAG8AcABlAG4ALgBvAHIAZwAvAHcA
+cwBzAC8AMgAwADAANAAvADAAMQAvAG8AYQBzAGkAcwAtADIAMAAwADQAMAAxAC0AdwBzAHMALQB3
+AHMAcwBlAGMAdQByAGkAdAB5AC0AdQB0AGkAbABpAHQAeQAtADEALgAwAC4AeABzAGQAIgA+ADwA
+cwA6AEgAZQBhAGQAZQByAD4APABhADoAQQBjAHQAaQBvAG4AIABzADoAbQB1AHMAdABVAG4AZABl
+AHIAcwB0AGEAbgBkAD0AIgAxACIAPgBoAHQAdABwADoALwAvAHQAZQBtAHAAdQByAGkALgBvAHIA
+ZwAvAEkAVABlAHIAeQB0AFcAcwAxAC8AUABvAGIAaQBlAHIAegBLAGEAdABhAGwAbwBnAFQARQBS
+AEMAPAAvAGEAOgBBAGMAdABpAG8AbgA+ADwAYQA6AE0AZQBzAHMAYQBnAGUASQBEAD4AdQByAG4A
+OgB1AHUAaQBkADoAAYELPAAvAGEAOgBNAGUAcwBzAGEAZwBlAEkARAA+ADwAYQA6AFIAZQBwAGwA
+eQBUAG8APgA8AGEAOgBBAGQAZAByAGUAcwBzAD4AaAB0AHQAcAA6AC8ALwB3AHcAdwAuAHcAMwAu
+AG8AcgBnAC8AMgAwADAANQAvADAAOAAvAGEAZABkAHIAZQBzAHMAaQBuAGcALwBhAG4AbwBuAHkA
+bQBvAHUAcwA8AC8AYQA6AEEAZABkAHIAZQBzAHMAPgA8AC8AYQA6AFIAZQBwAGwAeQBUAG8APgA8
+AGEAOgBUAG8AIABzADoAbQB1AHMAdABVAG4AZABlAHIAcwB0AGEAbgBkAD0AIgAxACIAPgAAgU08
+AC8AYQA6AFQAbwA+ADwAbwA6AFMAZQBjAHUAcgBpAHQAeQAgAHMAOgBtAHUAcwB0AFUAbgBkAGUA
+cgBzAHQAYQBuAGQAPQAiADEAIgAgAHgAbQBsAG4AcwA6AG8APQAiAGgAdAB0AHAAOgAvAC8AZABv
+AGMAcwAuAG8AYQBzAGkAcwAtAG8AcABlAG4ALgBvAHIAZwAvAHcAcwBzAC8AMgAwADAANAAvADAA
+MQAvAG8AYQBzAGkAcwAtADIAMAAwADQAMAAxAC0AdwBzAHMALQB3AHMAcwBlAGMAdQByAGkAdAB5
+AC0AcwBlAGMAZQB4AHQALQAxAC4AMAAuAHgAcwBkACIAPgA8AHUAOgBUAGkAbQBlAHMAdABhAG0A
+cAAgAHUAOgBJAGQAPQAiAF8AMAAiAD4APAB1ADoAQwByAGUAYQB0AGUAZAA+AAExeQB5AHkAeQAt
+AE0ATQAtAGQAZABUAEgASAA6AG0AbQA6AHMAcwAuAGYAZgBmAFoAAS88AC8AdQA6AEMAcgBlAGEA
+dABlAGQAPgA8AHUAOgBFAHgAcABpAHIAZQBzAD4AAICDPAAvAHUAOgBFAHgAcABpAHIAZQBzAD4A
+PAAvAHUAOgBUAGkAbQBlAHMAdABhAG0AcAA+ADwAbwA6AFUAcwBlAHIAbgBhAG0AZQBUAG8AawBl
+AG4AIAB1ADoASQBkAD0AIgBfADEAIgA+ADwAbwA6AFUAcwBlAHIAbgBhAG0AZQA+AACBATwALwBv
+ADoAVQBzAGUAcgBuAGEAbQBlAD4APABvADoAUABhAHMAcwB3AG8AcgBkACAAVAB5AHAAZQA9ACIA
+aAB0AHQAcAA6AC8ALwBkAG8AYwBzAC4AbwBhAHMAaQBzAC0AbwBwAGUAbgAuAG8AcgBnAC8AdwBz
+AHMALwAyADAAMAA0AC8AMAAxAC8AbwBhAHMAaQBzAC0AMgAwADAANAAwADEALQB3AHMAcwAtAHUA
+cwBlAHIAbgBhAG0AZQAtAHQAbwBrAGUAbgAtAHAAcgBvAGYAaQBsAGUALQAxAC4AMAAjAFAAYQBz
+AHMAdwBvAHIAZABUAGUAeAB0ACIAPgABgPU8AC8AbwA6AFAAYQBzAHMAdwBvAHIAZAA+ADwALwBv
+ADoAVQBzAGUAcgBuAGEAbQBlAFQAbwBrAGUAbgA+ADwALwBvADoAUwBlAGMAdQByAGkAdAB5AD4A
+PAAvAHMAOgBIAGUAYQBkAGUAcgA+ADwAcwA6AEIAbwBkAHkAPgA8AFAAbwBiAGkAZQByAHoASwBh
+AHQAYQBsAG8AZwBUAEUAUgBDACAAeABtAGwAbgBzAD0AIgBoAHQAdABwADoALwAvAHQAZQBtAHAA
+dQByAGkALgBvAHIAZwAvACIAPgA8AEQAYQB0AGEAUwB0AGEAbgB1AD4AAICBVAAwADAAOgAwADAA
+OgAwADAAPAAvAEQAYQB0AGEAUwB0AGEAbgB1AD4APAAvAFAAbwBiAGkAZQByAHoASwBhAHQAYQBs
+AG8AZwBUAEUAUgBDAD4APAAvAHMAOgBCAG8AZAB5AD4APAAvAHMAOgBFAG4AdgBlAGwAbwBwAGUA
+PgAAFUQAbwB3AG4AbABvAGEAZABlAGQAAAtFAHIAcgBvAHIAAICbSQBzAE4AdQBsAGwAIABwAHIA
+bwBwAGUAcgB0AHkAIABjAGEAbgBuAG8AdAAgAGIAZQAgAHMAZQB0ACAAdABvACAARgBhAGwAcwBl
+AC4AIABBAHMAcwBpAGcAbgAgAGEAIAB2AGEAbAB1AGUAIAB0AG8AIAB0AGgAZQAgAGMAbwBsAHUA
+bQBuACAAaQBuAHMAdABlAGEAZAAuAAAPSQBuAHAAdQB0ACAAMAAAHUQAbwB3AG4AbABvAGEAZABG
+AG8AbABkAGUAcgAAJUQAdwBDAG8AbgBuAGUAYwB0AGkAbwBuAFMAdAByAGkAbgBnAAAbVABlAHIA
+eQB0AFAAYQBzAHMAdwBvAHIAZAAAEVQAZQByAHkAdABVAHIAbAAAE1QAZQByAHkAdABVAHMAZQBy
+AABxUwBDAF8AMwA4AGEAYwBkAGMAZAAzAGUAMgA1AGEANABkADkAMQA4ADIAMgAyAGEANwA5ADQA
+MQBkADcAZABiAGYAMgA0AC4AUAByAG8AcABlAHIAdABpAGUAcwAuAFIAZQBzAG8AdQByAGMAZQBz
+AAAAAt20N2i/p0O1h64xTOMSbQAEIAEBCAMgAAEFIAEBEREEIAEBDgYgAQERgJUNBwcOHQUODhI9
+EkESRQUAABKAkQcgAg4OEoChBQABHQUOBgABEoCtDgYAAw4ODg4FAAIODg4FIAEBHQUIIAIBEkER
+gL0JIAAVEoDBARJtBxUSaQISbQIFIAIBHBgTEAECHgAVEoDJAR4AFRJpAh4AAgQKARJtBCAAEkEF
+AAESRQ4FIAEBEkEEAAEBDgUAAgEODhcHDBJJHQUIEk0SURJBElUSQQ4SWQ4SXQUAABGA3QYAAQER
+gN0GAAESgOEOBSAAEoDlBSACAQ4OBQAAEoDtBSABHQUOByADAR0FCAgGIAEBEoDxBCAAElUFIAES
+UQ4DIAAOAyAACAggAgESQRKA7QQAAQIOBAABDg4FIAIODg4IBwMRORFhETkEAAAROQQAABFhBSAB
+ETkNBQABDh0OBAcBEnUFIAIOCAgKIAMBEn0dCBKAgQMGEn0DBh0IBCABCAgEIAECCAUgARE5CAUg
+AgEIHAMgAAIHIAICDhGBAQUgAR0ICAUgABKBBQYgARKBCRwFAAASgQ0GIAEcEoERCAABEoEVEYEZ
+BSAAEoEdByACAQ4SgR0It3pcVhk04IkIiYRdzYCAzJFeaAB0AHQAcAA6AC8ALwB0AGUAbQBwAHUA
+cgBpAC4AbwByAGcALwBJAFQAZQByAHkAdABXAHMAMQAvAFAAbwBiAGkAZQByAHoASwBhAHQAYQBs
+AG8AZwBUAEUAUgBDAAIGDgMGEhgDBhIcBAYSgIUEBhKAjQQGEoCRAwYSJAMGEigIBhUSaQISbQIJ
+AAUODg4OETkOBwAEDg4ODg4FIAEBEhAEIAAROQQgAQECCiAEAQgOEn0SgIEGIAEBEoCFBQAAEoCN
+BgABARKAkQQAABIkAwAAAQUgAQISbQMoAAgDKAACBCgAETkDKAAOBQgAEoCNBQgAEoCRBAgAEiQI
+AQAIAAAAAAAeAQABAFQCFldyYXBOb25FeGNlcHRpb25UaHJvd3MBCAEAAgAAAAAAKAEAI1NDXzM4
+YWNkY2QzZTI1YTRkOTE4MjIyYTc5NDFkN2RiZjI0AAAFAQAAAAAWAQARQ29weXJpZ2h0IEAgIDIw
+MjYAAEkBABouTkVURnJhbWV3b3JrLFZlcnNpb249djQuNwEAVA4URnJhbWV3b3JrRGlzcGxheU5h
+bWUSLk5FVCBGcmFtZXdvcmsgNC43BAEAAAAAtAAAAM7K774BAAAAkQAAAGxTeXN0ZW0uUmVzb3Vy
+Y2VzLlJlc291cmNlUmVhZGVyLCBtc2NvcmxpYiwgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5l
+dXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkjU3lzdGVtLlJlc291cmNlcy5S
+dW50aW1lUmVzb3VyY2VTZXQCAAAAAAAAAAAAAABQQURQQURQtAAAAExPAAAAAAAAAAAAAGZPAAAA
+IAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYTwAAAAAAAAAAAAAAAF9Db3JEbGxNYWluAG1zY29yZWUu
+ZGxsAAAAAAD/JQAgABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAEAAAABgAAIAA
+AAAAAAAAAAAAAAAAAAEAAQAAADAAAIAAAAAAAAAAAAAAAAAAAAEAAAAAAEgAAABYYAAA7AMAAAAA
+AAAAAAAA7AM0AAAAVgBTAF8AVgBFAFIAUwBJAE8ATgBfAEkATgBGAE8AAAAAAL0E7/4AAAEAAAAB
+AAAAAAAAAAEAAAAAAD8AAAAAAAAABAAAAAIAAAAAAAAAAAAAAAAAAABEAAAAAQBWAGEAcgBGAGkA
+bABlAEkAbgBmAG8AAAAAACQABAAAAFQAcgBhAG4AcwBsAGEAdABpAG8AbgAAAAAAAACwBEwDAAAB
+AFMAdAByAGkAbgBnAEYAaQBsAGUASQBuAGYAbwAAACgDAAABADAAMAAwADAAMAA0AGIAMAAAABoA
+AQABAEMAbwBtAG0AZQBuAHQAcwAAAAAAAAAiAAEAAQBDAG8AbQBwAGEAbgB5AE4AYQBtAGUAAAAA
+AAAAAABwACQAAQBGAGkAbABlAEQAZQBzAGMAcgBpAHAAdABpAG8AbgAAAAAAUwBDAF8AMwA4AGEA
+YwBkAGMAZAAzAGUAMgA1AGEANABkADkAMQA4ADIAMgAyAGEANwA5ADQAMQBkADcAZABiAGYAMgA0
+AAAAMAAIAAEARgBpAGwAZQBWAGUAcgBzAGkAbwBuAAAAAAAxAC4AMAAuADAALgAwAAAAcAAoAAEA
+SQBuAHQAZQByAG4AYQBsAE4AYQBtAGUAAABTAEMAXwAzADgAYQBjAGQAYwBkADMAZQAyADUAYQA0
+AGQAOQAxADgAMgAyADIAYQA3ADkANAAxAGQANwBkAGIAZgAyADQALgBkAGwAbAAAAEgAEgABAEwA
+ZQBnAGEAbABDAG8AcAB5AHIAaQBnAGgAdAAAAEMAbwBwAHkAcgBpAGcAaAB0ACAAQAAgACAAMgAw
+ADIANgAAACoAAQABAEwAZQBnAGEAbABUAHIAYQBkAGUAbQBhAHIAawBzAAAAAAAAAAAAeAAoAAEA
+TwByAGkAZwBpAG4AYQBsAEYAaQBsAGUAbgBhAG0AZQAAAFMAQwBfADMAOABhAGMAZABjAGQAMwBl
+ADIANQBhADQAZAA5ADEAOAAyADIAMgBhADcAOQA0ADEAZAA3AGQAYgBmADIANAAuAGQAbABsAAAA
+aAAkAAEAUAByAG8AZAB1AGMAdABOAGEAbQBlAAAAAABTAEMAXwAzADgAYQBjAGQAYwBkADMAZQAy
+ADUAYQA0AGQAOQAxADgAMgAyADIAYQA3ADkANAAxAGQANwBkAGIAZgAyADQAAAA0AAgAAQBQAHIA
+bwBkAHUAYwB0AFYAZQByAHMAaQBvAG4AAAAxAC4AMAAuADAALgAwAAAAOAAIAAEAQQBzAHMAZQBt
+AGIAbAB5ACAAVgBlAHIAcwBpAG8AbgAAADEALgAwAC4AMAAuADAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAADAAAAHg/AAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the Microsoft Visual Studio Tools for Applications project. Project names must be unique within a package."
+                  name="VSTAProjectName"
+                  typeConverter="NOTBROWSABLE">SC_38acdcd3e25a4d918222a7941d7dbf24</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the programming language used by the script."
+                  name="ScriptLanguage"
+                  typeConverter="Microsoft.SqlServer.VSTAHosting.ScriptingLanguages">CSharp</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read-only variables."
+                  name="ReadOnlyVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIVariablePickerDlg">$Project::TerytUrl,$Project::TerytUser,$Project::TerytPassword,$Project::DownloadFolder,$Project::DwConnectionString</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read/write variables."
+                  name="ReadWriteVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIWriteableVariablePickerDlg"></property>
+                <property
+                  dataType="System.String"
+                  description="List of breakpoints present on the script."
+                  isArray="true"
+                  name="BreakpointCollection"
+                  typeConverter="NOTBROWSABLE">
+                  <arrayElements
+                    arrayElementCount="0" />
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Checksum to match component metedata against compiled codes."
+                  name="MetadataChecksum140"
+                  typeConverter="NOTBROWSABLE">37</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ScriptComponentHost</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Download\Script Component.Inputs[Input 0]"
+                  hasSideEffects="true"
+                  name="Input 0">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Download\Script Component.Inputs[Input 0].Columns[RequestId]"
+                      cachedDataType="i4"
+                      cachedName="RequestId"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].Columns[RequestId]" />
+                    <inputColumn
+                      refId="Package\DFT Download\Script Component.Inputs[Input 0].Columns[StateDate]"
+                      cachedDataType="dbDate"
+                      cachedName="StateDate"
+                      lineageId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output].Columns[StateDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Download\Script Component.Outputs[Output 0]"
+                  name="Output 0"
+                  synchronousInputId="Package\DFT Download\Script Component.Inputs[Input 0]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[ErrorMessage]"
+                      dataType="wstr"
+                      length="1000"
+                      lineageId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[ErrorMessage]"
+                      name="ErrorMessage" />
+                    <outputColumn
+                      refId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[Status]"
+                      codePage="1250"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[Status]"
+                      name="Status" />
+                    <outputColumn
+                      refId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[FilePath]"
+                      dataType="wstr"
+                      length="260"
+                      lineageId="Package\DFT Download\Script Component.Outputs[Output 0].Columns[FilePath]"
+                      name="FilePath" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Download.Paths[OLE DB Source Output]"
+              endId="Package\DFT Download\Script Component.Inputs[Input 0]"
+              name="OLE DB Source Output"
+              startId="Package\DFT Download\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT Download.Paths[Output 0]"
+              endId="Package\DFT Download\OLE DB Command.Inputs[OLE DB Command Input]"
+              name="Output 0"
+              startId="Package\DFT Download\Script Component.Outputs[Output 0]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Foreach Loop Container"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{563D799F-D5E4-4244-B543-F00093DBFC76}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Foreach Loop Container">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{BD5D3C51-4E19-4F94-B1C4-D6B52A8703FC}"
+        DTS:ObjectName="{BD5D3C51-4E19-4F94-B1C4-D6B52A8703FC}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::Requests" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\DFT Staging"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{B104ECA0-EB55-4478-B19E-832CB275B47A}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Staging"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Foreach Loop Container\DFT Staging\Conditional Split"
+                  componentClassID="Microsoft.ConditionalSplit"
+                  contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+                  name="Conditional Split"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Inputs[Conditional Split Input]"
+                      description="Input to the Conditional Split Transformation"
+                      name="Conditional Split Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Inputs[Conditional Split Input].Columns[WOJ]"
+                          cachedDataType="wstr"
+                          cachedLength="2"
+                          cachedName="WOJ"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[WOJ]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Dane]"
+                      description="Output 1 of the Conditional Split Transformation"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      exclusionGroup="1"
+                      name="Dane"
+                      synchronousInputId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Inputs[Conditional Split Input]"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                          name="Expression">![ISNULL](#{Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[WOJ]}) &amp;&amp; [LEN]([TRIM](#{Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[WOJ]})) &gt; 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Specifies the friendly version of the expression. This expression version uses column names."
+                          expressionType="Notify"
+                          name="FriendlyExpression">!ISNULL(WOJ) &amp;&amp; LEN(TRIM(WOJ)) &gt; 0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                          name="EvaluationOrder">0</property>
+                      </properties>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Conditional Split Default Output]"
+                      description="Default Output of the Conditional Split Transformation"
+                      exclusionGroup="1"
+                      name="Conditional Split Default Output"
+                      synchronousInputId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Inputs[Conditional Split Input]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          name="IsDefaultOut">true</property>
+                      </properties>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Conditional Split Error Output]"
+                      description="Error Output of the Conditional Split Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Conditional Split Error Output"
+                      synchronousInputId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Inputs[Conditional Split Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Foreach Loop Container\DFT Staging\Flat File Source"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Flat File Source"
+                  localeId="2057"
+                  name="Flat File Source"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether zero-length columns are treated as null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                      name="FileNameColumnName"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[TercCsv]"
+                      connectionManagerRefId="Package.ConnectionManagers[TercCsv]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output]"
+                      name="Flat File Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[WOJ]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[WOJ]"
+                          length="2"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[WOJ]"
+                          name="WOJ"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[POW]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[POW]"
+                          length="2"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[POW]"
+                          name="POW"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[GMI]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[GMI]"
+                          length="2"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[GMI]"
+                          name="GMI"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[RODZ]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[RODZ]"
+                          length="1"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[RODZ]"
+                          name="RODZ"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[NAZWA]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NAZWA]"
+                          length="100"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[NAZWA]"
+                          name="NAZWA"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[NAZWA_DOD]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NAZWA_DOD]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[NAZWA_DOD]"
+                          name="NAZWA_DOD"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[STAN_NA]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[STAN_NA]"
+                          length="10"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[STAN_NA]"
+                          name="STAN_NA"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[WOJ]"
+                          dataType="wstr"
+                          length="2"
+                          name="WOJ" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[POW]"
+                          dataType="wstr"
+                          length="2"
+                          name="POW" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[GMI]"
+                          dataType="wstr"
+                          length="2"
+                          name="GMI" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[RODZ]"
+                          dataType="wstr"
+                          length="1"
+                          name="RODZ" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NAZWA]"
+                          dataType="wstr"
+                          length="100"
+                          name="NAZWA" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NAZWA_DOD]"
+                          dataType="wstr"
+                          length="50"
+                          name="NAZWA_DOD" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[STAN_NA]"
+                          dataType="wstr"
+                          length="10"
+                          name="STAN_NA" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Error Output]"
+                      isErrorOut="true"
+                      name="Flat File Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          codePage="65001"
+                          dataType="text"
+                          description="Flat File Source Error Output Column"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          name="Flat File Source Error Output Column" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[stg].[Terc]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[TerytDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[TerytDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WOJ]"
+                          cachedDataType="wstr"
+                          cachedLength="2"
+                          cachedName="WOJ"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WOJ]"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[WOJ]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[POW]"
+                          cachedDataType="wstr"
+                          cachedLength="2"
+                          cachedName="POW"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POW]"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[POW]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[GMI]"
+                          cachedDataType="wstr"
+                          cachedLength="2"
+                          cachedName="GMI"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GMI]"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[GMI]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RODZ]"
+                          cachedDataType="wstr"
+                          cachedLength="1"
+                          cachedName="RODZ"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RODZ]"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[RODZ]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NAZWA]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="NAZWA"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NAZWA]"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[NAZWA]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NAZWA_DOD]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="NAZWA_DOD"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NAZWA_DOD]"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[NAZWA_DOD]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[STAN_NA]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="STAN_NA"
+                          externalMetadataColumnId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[STAN_NA]"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output].Columns[STAN_NA]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WOJ]"
+                          dataType="wstr"
+                          length="2"
+                          name="WOJ" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POW]"
+                          dataType="wstr"
+                          length="2"
+                          name="POW" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GMI]"
+                          dataType="wstr"
+                          length="2"
+                          name="GMI" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RODZ]"
+                          dataType="wstr"
+                          length="1"
+                          name="RODZ" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NAZWA]"
+                          dataType="wstr"
+                          length="100"
+                          name="NAZWA" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NAZWA_DOD]"
+                          dataType="wstr"
+                          length="50"
+                          name="NAZWA_DOD" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[STAN_NA]"
+                          dataType="wstr"
+                          length="10"
+                          name="STAN_NA" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Foreach Loop Container\DFT Staging.Paths[Dane]"
+                  endId="Package\Foreach Loop Container\DFT Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Dane"
+                  startId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Outputs[Dane]" />
+                <path
+                  refId="Package\Foreach Loop Container\DFT Staging.Paths[Flat File Source Output]"
+                  endId="Package\Foreach Loop Container\DFT Staging\Conditional Split.Inputs[Conditional Split Input]"
+                  name="Flat File Source Output"
+                  startId="Package\Foreach Loop Container\DFT Staging\Flat File Source.Outputs[Flat File Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\SQL Laduj wymiar"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0D79A2CC-A380-4605-BE41-12F02291A6DD}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Laduj wymiar"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{082DB984-695A-40B1-9E71-306A134DBD61}"
+              SQLTask:SqlStatementSource="EXEC dw.LoadDimJednostkaTerytorialna ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::RequestId"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\SQL Wyczysc staging"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{58B42244-952E-47E1-9722-52479D565AE7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Wyczysc staging"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{082DB984-695A-40B1-9E71-306A134DBD61}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE stg.Terc;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{58FBEEC7-220C-41CD-B006-C6F2D1EBB048}"
+          DTS:From="Package\Foreach Loop Container\SQL Wyczysc staging"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Foreach Loop Container\DFT Staging" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{8CA364E1-7BAA-4BB4-8D07-4508F23D0400}"
+          DTS:From="Package\Foreach Loop Container\DFT Staging"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Foreach Loop Container\SQL Laduj wymiar" />
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{92312F69-4634-4958-BE5C-269CFFF59C97}"
+          DTS:ObjectName="{92312F69-4634-4958-BE5C-269CFFF59C97}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::RequestId" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{A6D07A31-143C-4BC8-BEC1-226CD8DE87E2}"
+          DTS:ObjectName="{A6D07A31-143C-4BC8-BEC1-226CD8DE87E2}"
+          DTS:ValueIndex="1"
+          DTS:VariableName="User::FilePath" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Pobrane zlecenia"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8CE2D1A7-EB88-4A2C-B2F1-67945C18202F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Pobrane zlecenia"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{082DB984-695A-40B1-9E71-306A134DBD61}"
+          SQLTask:SqlStatementSource="SELECT r.RequestId, r.FilePath&#xA;FROM etl.DownloadRequest r&#xA;WHERE r.CatalogName = 'TERC' AND r.Status = 'Downloaded'&#xA;  AND NOT EXISTS (SELECT 1 FROM etl.DownloadRequest o&#xA;                  WHERE o.CatalogName = r.CatalogName AND o.StateDate &lt; r.StateDate&#xA;                    AND o.Status IN ('Pending', 'Error'))&#xA;ORDER BY r.StateDate;"
+          SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::Requests" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Sprawdz bledy"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{317B1B3C-7134-4E67-A55A-E15F4A631CE2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Sprawdz bledy"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{082DB984-695A-40B1-9E71-306A134DBD61}"
+          SQLTask:SqlStatementSource="IF EXISTS (SELECT 1 FROM etl.DownloadRequest WHERE CatalogName = 'TERC' AND Status = 'Error')&#xA;    THROW 50010, N'Co najmniej jedno pobranie sie nie udalo. Szczegoly: etl.DownloadRequest.ErrorMessage.', 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CD42F89B-10E1-4534-88E2-98477675157D}"
+      DTS:From="Package\DFT Download"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Pobrane zlecenia" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{B6EA13D1-9FA5-47B4-9499-E921C87D19C6}"
+      DTS:From="Package\SQL Pobrane zlecenia"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Foreach Loop Container" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{48D24C2F-9501-4F66-80BD-61BB8CC68F3B}"
+      DTS:From="Package\Foreach Loop Container"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL Sprawdz bledy" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\DFT Download"
+          TopLeft="101.458327789895,49.0999996474385" />
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\SQL Pobrane zlecenia"
+          TopLeft="112.708327175222,200.199998607834" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Foreach Loop Container\SQL Wyczysc staging"
+          TopLeft="16.9999909847978,2.46666557583552" />
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\Foreach Loop Container\SQL Laduj wymiar"
+          TopLeft="22.7999907116099,163.01666417011" />
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\Foreach Loop Container\DFT Staging"
+          TopLeft="17.9666475890421,79.8666652323142" />
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint]"
+          TopLeft="106.599990984798,44.0666655758355">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-20.2333433957557,35.7999996564787"
+              Start="0,0"
+              End="-20.2333433957557,28.2999996564787">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.8999998282393" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.8999998282393"
+                    Point2="0,17.8999998282393"
+                    Point3="-4,17.8999998282393" />
+                  <mssgle:LineSegment
+                    End="-16.2333433957557,17.8999998282393" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-16.2333433957557,17.8999998282393"
+                    Point2="-20.2333433957557,17.8999998282393"
+                    Point3="-20.2333433957557,21.8999998282393" />
+                  <mssgle:LineSegment
+                    End="-20.2333433957557,28.2999996564787" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 1]"
+          TopLeft="86.3666475890421,121.466665232314">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.0333431225677,41.5499989377955"
+              Start="0,0"
+              End="18.0333431225677,34.0499989377955">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.7749994688977" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.7749994688977"
+                    Point2="0,20.7749994688977"
+                    Point3="4,20.7749994688977" />
+                  <mssgle:LineSegment
+                    End="14.0333431225677,20.7749994688977" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.0333431225677,20.7749994688977"
+                    Point2="18.0333431225677,20.7749994688977"
+                    Point3="18.0333431225677,24.7749994688977" />
+                  <mssgle:LineSegment
+                    End="18.0333431225677,34.0499989377955" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="413.6,262.4"
+          Size="413.6,305.6"
+          Id="Package\Foreach Loop Container"
+          TopLeft="331.233329053389,97.366666434639" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="175.458327789895,90.6999996474385">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="28.4499993853273,109.499998960396"
+              Start="0,0"
+              End="28.4499993853273,101.999998960396">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.7499994801978" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,50.7499994801978"
+                    Point2="0,54.7499994801978"
+                    Point3="4,54.7499994801978" />
+                  <mssgle:LineSegment
+                    End="24.4499993853273,54.7499994801978" />
+                  <mssgle:CubicBezierSegment
+                    Point1="24.4499993853273,54.7499994801978"
+                    Point2="28.4499993853273,54.7499994801978"
+                    Point3="28.4499993853273,58.7499994801978" />
+                  <mssgle:LineSegment
+                    End="28.4499993853273,101.999998960396" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="295.108327175222,220.999998607834">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36.1250018781672,29.1666678268048"
+              Start="0,0"
+              End="28.6250018781672,29.1666678268048">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="14.0625009390836,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.0625009390836,0"
+                    Point2="18.0625009390836,0"
+                    Point3="18.0625009390836,4" />
+                  <mssgle:LineSegment
+                    End="18.0625009390836,25.1666678268048" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.0625009390836,25.1666678268048"
+                    Point2="18.0625009390836,29.1666678268048"
+                    Point3="22.0625009390836,29.1666678268048" />
+                  <mssgle:LineSegment
+                    End="28.6250018781672,29.1666678268048" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\SQL Sprawdz bledy"
+          TopLeft="854.16661999706,196.0833333258" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="744.833329053389,250.166666434639">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="109.333290943671,-33.2833331088391"
+              Start="0,0"
+              End="101.833290943671,-33.2833331088391">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="50.6666454718353,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="50.6666454718353,0"
+                    Point2="54.6666454718353,0"
+                    Point3="54.6666454718353,-4" />
+                  <mssgle:LineSegment
+                    End="54.6666454718353,-29.2833331088391" />
+                  <mssgle:CubicBezierSegment
+                    Point1="54.6666454718353,-29.2833331088391"
+                    Point2="54.6666454718353,-33.2833331088391"
+                    Point3="58.6666454718353,-33.2833331088391" />
+                  <mssgle:LineSegment
+                    End="101.833290943671,-33.2833331088391" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Download">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\DFT Download\OLE DB Source"
+          TopLeft="167.499990848204,62.3999995660782" />
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\DFT Download\Script Component"
+          TopLeft="221.666654555334,155.133332254556" />
+        <EdgeLayout
+          Id="Package\DFT Download.Paths[OLE DB Source Output]"
+          TopLeft="243.499990848204,103.999999566078">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="58.9666637071306,51.1333326884773"
+              Start="0,0"
+              End="58.9666637071306,43.6333326884773">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5666663442387" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.5666663442387"
+                    Point2="0,25.5666663442387"
+                    Point3="4,25.5666663442387" />
+                  <mssgle:LineSegment
+                    End="54.9666637071306,25.5666663442387" />
+                  <mssgle:CubicBezierSegment
+                    Point1="54.9666637071306,25.5666663442387"
+                    Point2="58.9666637071306,25.5666663442387"
+                    Point3="58.9666637071306,29.5666663442387" />
+                  <mssgle:LineSegment
+                    End="58.9666637071306,43.6333326884773" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\DFT Download\OLE DB Command"
+          TopLeft="306.66664991114,236.599998354713" />
+        <EdgeLayout
+          Id="Package\DFT Download.Paths[Output 0]"
+          TopLeft="302.466654555334,196.733332254556">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.7999953558051,39.8666661001576"
+              Start="0,0"
+              End="87.7999953558051,32.3666661001576">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.9333330500788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.9333330500788"
+                    Point2="0,19.9333330500788"
+                    Point3="4,19.9333330500788" />
+                  <mssgle:LineSegment
+                    End="83.7999953558051,19.9333330500788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="83.7999953558051,19.9333330500788"
+                    Point2="87.7999953558051,19.9333330500788"
+                    Point3="87.7999953558051,23.9333330500788" />
+                  <mssgle:LineSegment
+                    End="87.7999953558051,32.3666661001576" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Download\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Foreach Loop Container\DFT Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\Foreach Loop Container\DFT Staging\Flat File Source"
+          TopLeft="243.999996364117,39.9999994039536" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\Foreach Loop Container\DFT Staging\Conditional Split"
+          TopLeft="265.999996036291,129.999998062849" />
+        <EdgeLayout
+          Id="Package\Foreach Loop Container\DFT Staging.Paths[Flat File Source Output]"
+          TopLeft="319.599996364117,81.5999994039536">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.1999996721744,48.3999986588955"
+              Start="0,0"
+              End="23.1999996721744,40.8999986588955">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.1999993294477" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.1999993294477"
+                    Point2="0,24.1999993294477"
+                    Point3="4,24.1999993294477" />
+                  <mssgle:LineSegment
+                    End="19.1999996721744,24.1999993294477" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.1999996721744,24.1999993294477"
+                    Point2="23.1999996721744,24.1999993294477"
+                    Point3="23.1999996721744,28.1999993294477" />
+                  <mssgle:LineSegment
+                    End="23.1999996721744,40.8999986588955" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Foreach Loop Container\DFT Staging\OLE DB Destination"
+          TopLeft="281.999995797873,213.999996811152" />
+        <EdgeLayout
+          Id="Package\Foreach Loop Container\DFT Staging.Paths[Dane]"
+          TopLeft="342.799996036291,171.599998062849">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="24.7999997615814,42.3999987483026"
+              Start="0,0"
+              End="24.7999997615814,34.8999987483026">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.1999993741513" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.1999993741513"
+                    Point2="0,21.1999993741513"
+                    Point3="4,21.1999993741513" />
+                  <mssgle:LineSegment
+                    End="20.7999997615814,21.1999993741513" />
+                  <mssgle:CubicBezierSegment
+                    Point1="20.7999997615814,21.1999993741513"
+                    Point2="24.7999997615814,21.1999993741513"
+                    Point3="24.7999997615814,25.1999993741513" />
+                  <mssgle:LineSegment
+                    End="24.7999997615814,34.8999987483026" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0.463652224540716,26.1999993741513,23.8726953125,9.421875"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Foreach Loop Container\DFT Staging\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
